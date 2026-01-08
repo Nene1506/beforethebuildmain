@@ -3,7 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { 
   MessageSquare, 
   ArrowLeft,
-  DollarSign,
+ IndianRupee,
   Clock,
   AlertCircle,
   Save,
@@ -102,7 +102,7 @@ export default function FeedbackPage() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="glass-card rounded-2xl p-6 animate-slide-up stagger-1">
             <div className="flex items-center gap-2 mb-5">
-              <DollarSign className="h-5 w-5 text-primary" />
+              <IndianRupee className="h-5 w-5 text-primary" />
               <h2 className="text-lg font-semibold text-foreground">Actual Cost</h2>
             </div>
             

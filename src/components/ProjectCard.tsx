@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { 
   Clock, 
-  DollarSign, 
+  IndianRupee, 
   AlertTriangle,
   CheckCircle2,
   Loader2,
@@ -42,7 +42,7 @@ export function ProjectCard({ project, className, style }: ProjectCardProps) {
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(value);
@@ -81,7 +81,7 @@ export function ProjectCard({ project, className, style }: ProjectCardProps) {
       {project.prediction && (
         <div className="grid grid-cols-2 gap-3 mb-4">
           <div className="flex items-center gap-2 p-2.5 rounded-lg bg-muted/50">
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <IndianRupee className="h-4 w-4 text-muted-foreground" />
             <div>
               <p className="text-xs text-muted-foreground">Est. Cost</p>
               <p className="text-sm font-semibold text-foreground">

@@ -5,8 +5,7 @@ import {
   Mail, 
   Lock, 
   ArrowRight,
-  User,
-  ChevronDown
+  User
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,6 +21,7 @@ import { useAppStore } from '@/lib/store';
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('project-manager');
@@ -30,7 +30,11 @@ export default function AuthPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    login(email || 'demo@projectai.com', role);
+
+    // If signing up, send name instead of email to store
+    const displayName = isLogin ? email : name;
+
+    login(displayName || 'Demo User', role);
     navigate('/dashboard');
   };
 
@@ -43,12 +47,12 @@ export default function AuthPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-xl gradient-primary shadow-glow">
               <Sparkles className="h-6 w-6 text-primary-foreground" />
             </div>
-            <span className="text-2xl font-bold text-foreground">ProjectAI</span>
+            <span className="text-2xl font-bold text-foreground">BeforeTheBuild</span>
           </div>
           
           <h1 className="text-4xl xl:text-5xl font-bold text-foreground leading-tight mb-6">
             AI-Powered Project{' '}
-            <span className="text-gradient">Cost & Timeline</span>{' '}
+            <span className="text-[#2463eb] mt-2 mb-2">Cost & Timeline</span>{' '}
             Prediction
           </h1>
           
@@ -84,7 +88,7 @@ export default function AuthPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl gradient-primary shadow-md">
               <Sparkles className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold text-foreground">ProjectAI</span>
+            <span className="text-xl font-bold text-foreground">BeforeTheBuild</span>
           </div>
 
           <div className="glass-card rounded-2xl p-8">
@@ -100,6 +104,26 @@ export default function AuthPage() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Name field only shown during signup */}
+              {!isLogin && (
+                <div className="space-y-2">
+                  <Label htmlFor="name" className="text-sm font-medium text-foreground">
+                    Name
+                  </Label>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="name"
+                      type="text"
+                      placeholder="Your name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="pl-10 h-11 bg-background border-border/50 focus:border-primary"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm font-medium text-foreground">
                   Email

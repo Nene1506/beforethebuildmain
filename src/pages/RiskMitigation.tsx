@@ -3,7 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { 
   Shield, 
   AlertTriangle,
-  DollarSign,
+  IndianRupee,
   Clock,
   AlertCircle,
   ArrowLeft,
@@ -147,7 +147,7 @@ export default function RiskMitigation() {
                             
                             <div className="grid grid-cols-3 gap-4">
                               <div className="flex items-center gap-2">
-                                <DollarSign className="h-4 w-4 text-muted-foreground" />
+                                <IndianRupee className="h-4 w-4 text-muted-foreground" />
                                 <div>
                                   <p className="text-xs text-muted-foreground">Cost Impact</p>
                                   <p className={cn("text-sm font-medium", getImpactColor(mitigation.costImpact))}>

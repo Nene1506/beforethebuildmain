@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { 
-  DollarSign, 
+  IndianRupee, 
   Clock, 
   Target,
   AlertTriangle,
@@ -38,7 +38,7 @@ export default function PredictionResults() {
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(value);
@@ -91,7 +91,7 @@ export default function PredictionResults() {
           <div className="glass-card rounded-2xl p-6 animate-slide-up">
             <div className="flex items-center gap-3 mb-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-                <DollarSign className="h-6 w-6 text-primary" />
+                <IndianRupee className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Estimated Cost</p>

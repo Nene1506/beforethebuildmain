@@ -106,7 +106,7 @@ export default function NewProject() {
           <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
             AI-Powered Project Cost & Timeline
             <br />
-            <span className="text-gradient">Prediction System</span>
+            <span >Prediction System</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Estimate cost, timeline, risks, and mitigation strategies using intelligent analysis
